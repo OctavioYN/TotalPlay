@@ -1,0 +1,68 @@
+syntax = "proto3";
+
+import "google/protobuf/any.proto";
+import "google/protobuf/wrappers.proto";
+import "google/protobuf/empty.proto";
+
+package totalplay;
+
+option java_package = "totalplay";
+option java_multiple_files = true;
+
+import "common.proto";
+
+service TotalplayService {
+  rpc getCatalogRoutes(google.protobuf.Empty) returns(general.GenericResponse);
+  rpc getFilesStatus(general.ExportGenericRequest) returns(general.GenericResponse);
+
+  rpc getCostCenter(general.PaginationGenericRequest) returns(general.GenericResponse);
+  rpc getPayments(general.PaginationGenericRequest) returns(general.GenericResponse);
+  rpc getAccountStatus(general.PaginationGenericRequest) returns(general.GenericResponse);
+  rpc getExternalTemplate(general.PaginationGenericRequest) returns(general.GenericResponse);
+  rpc getSalesComplement(general.PaginationGenericRequest) returns(general.GenericResponse);
+  rpc getEmployees(general.PaginationGenericRequest) returns(general.GenericResponse);
+  rpc getServicePromotions(general.PaginationGenericRequest) returns(general.GenericResponse);
+  rpc getSales(general.PaginationGenericRequest) returns(general.GenericResponse);
+  rpc getPromotions(general.PaginationGenericRequest) returns(general.GenericResponse);
+
+  rpc deleteCostCenter(general.DeleteGenericRequest) returns(general.GenericResponse);
+  rpc deletePayments(general.DeleteGenericRequest) returns(general.GenericResponse);
+  rpc deleteAccountStatus(general.DeleteGenericRequest) returns(general.GenericResponse);
+  rpc deleteExternalStaff(general.DeleteGenericRequest) returns(general.GenericResponse);
+  rpc deleteSalesComplement(general.DeleteGenericRequest) returns(general.GenericResponse);
+  rpc deleteEmployees(general.DeleteGenericRequest) returns(general.GenericResponse);
+  rpc deleteServicePromotion(general.DeleteGenericRequest) returns(general.GenericResponse);
+  rpc deleteSales(general.DeleteGenericRequest) returns(general.GenericResponse);
+  rpc deletePromotions(general.DeleteGenericRequest) returns(general.GenericResponse);
+
+  rpc exportCostCenter(general.ExportGenericRequest) returns(general.GenericResponse);
+  rpc exportPayments(general.ExportGenericRequest) returns(general.GenericResponse);
+  rpc exportAccountStatus(general.ExportGenericRequest) returns(general.GenericResponse);
+  rpc exportExternalTemplate(general.ExportGenericRequest) returns(general.GenericResponse);
+  rpc exportSalesComplement(general.ExportGenericRequest) returns(general.GenericResponse);
+  rpc exportEmployees(general.ExportGenericRequest) returns(general.GenericResponse);
+  rpc exportServicePromotions(general.ExportGenericRequest) returns(general.GenericResponse);
+  rpc exportSales(general.ExportGenericRequest) returns(general.GenericResponse);
+  rpc exportPromotions(general.ExportGenericRequest) returns(general.GenericResponse);
+}
+
+message CatalogRoutesResponseList {
+  repeated CatalogRoutes catalog_routes = 1;
+}
+
+message CatalogRoutes {
+  string title = 1;
+  string path = 2;
+}
+
+message FilesStatusResponseList {
+  repeated FilesStatus files_status = 1;
+}
+
+message FilesStatus {
+  string id = 1;
+  string file_name = 2;
+  string status = 3;
+  string created_at = 4;
+  string updated_at = 5;
+}

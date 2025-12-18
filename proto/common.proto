@@ -1,0 +1,38 @@
+syntax = "proto3";
+
+import "google/protobuf/any.proto";
+
+package general;
+
+option java_package = "general";
+option java_multiple_files = true;
+
+message GenericResponse {
+    string message = 1;
+    int32 code = 2;
+    google.protobuf.Any data = 3;
+}
+
+message PaginationGenericRequest {
+    string date = 1;
+    int32 page = 2;
+    int32 size = 3;
+}
+
+message Transaction {
+    string id = 1;
+    string fechaHora = 2;
+    string nombre = 3;
+    string accion = 4;
+    string fechaInicioProceso = 5;
+    string fechaFinProceso = 6;
+    int32 enviadoAVaricent = 7;
+}
+
+message DeleteGenericRequest {
+    string date = 1;
+}
+
+message ExportGenericRequest {
+    string date = 1;
+}

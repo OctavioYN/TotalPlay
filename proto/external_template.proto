@@ -1,0 +1,42 @@
+syntax = "proto3";
+
+import "google/protobuf/any.proto";
+import "google/protobuf/wrappers.proto";
+
+package  external_template;
+
+option java_package = "external_template";
+option java_multiple_files = true;
+
+import "common.proto";
+
+message ExternalTemplate {
+  string idEmpleadoAnterior = 1;
+  string idEmpleado = 2;
+  string idPosicionEmpleado = 3;
+  string nombreCompleto = 4;
+  string nombrePosicion = 5;
+  string fechaIngreso = 6;
+  string numeroCentroCosto = 7;
+  string nombreCentroCosto = 8;
+  string tipoNomina = 9;
+  string nombreDepartamento = 10;
+  string idFuncionEmpleado = 11;
+  string nombreSociedad = 12;
+  string fechaConsulta = 13;
+}
+
+message ExternalTemplateResponse {
+  general.Transaction transaction = 1;
+  ExternalTemplate operation = 2;
+}
+
+message ExternalTemplateResponseList {
+  int64 total = 1;
+  int64 pages = 2;
+  repeated ExternalTemplateResponse externalStaff = 3;
+}
+
+message DeleteExternalTemplateResponse {
+  int64 total_deleted = 1;
+}

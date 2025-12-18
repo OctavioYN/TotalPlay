@@ -1,0 +1,52 @@
+syntax = "proto3";
+
+import "google/protobuf/any.proto";
+import "google/protobuf/wrappers.proto";
+
+package  promotions;
+
+option java_package = "promotions";
+option java_multiple_files = true;
+
+import "common.proto";
+
+message PromotionsDate{
+  string creacionProducto = 1;
+  string inicioCobro = 2;
+  string finCobro = 3;
+  string finCompra = 4;
+}
+
+message Promotions{
+  string empresa = 1;
+  string numeroCuenta = 2;
+  string plan = 3;
+  string nombreProducto = 4;
+  string descripcion = 5;
+  string tipoAccion = 6;
+  string precioNeto = 7;
+  string precioBruto = 8;
+  int32 cantidad = 9;
+  PromotionsDate fecha = 10;
+  string servicioEstatus = 11;
+  string idProductoTipo = 12;
+  string idProducto = 13;
+  string estatusProducto = 14;
+  string tipoServicio = 15;
+  int32 idPaquete = 16;
+  string fechaConsulta = 17;
+}
+message PromotionsResponse{
+  general.Transaction transaction = 1;
+  Promotions operation = 2;
+}
+
+message PromotionsResponseList{
+  int64 total = 1;
+  int64 pages = 2;
+  repeated PromotionsResponse promotions = 3;
+}
+
+message DeletePromotionsResponse {
+  int64 total_deleted = 1;
+}

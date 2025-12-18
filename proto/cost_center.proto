@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+import "google/protobuf/any.proto";
+import "google/protobuf/wrappers.proto";
+
+package cost_center;
+
+option java_package = "cost_center";
+option java_multiple_files = true;
+
+import "common.proto";
+
+message CostCenter {
+  int32 numeroCentroCosto = 1;
+  string distrito = 2;
+  string region = 3;
+  string plaza = 4;
+}
+
+message CostCenterResponse {
+  general.Transaction transaction = 1;
+  CostCenter costCenter = 2;
+}
+
+message CostCenterListResponse {
+  int64 total = 1;
+  int64 pages = 2;
+  repeated CostCenterResponse costCenters = 3;
+}
+
+message DeleteCostCenterResponse {
+  int64 total_deleted = 1;
+}

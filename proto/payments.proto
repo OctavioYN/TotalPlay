@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+import "google/protobuf/any.proto";
+import "google/protobuf/wrappers.proto";
+
+package  payments;
+
+option java_package = "payments";
+option java_multiple_files = true;
+
+import "common.proto";
+
+message Payments {
+  string numeroCuenta = 1;
+  string fechaHoraPago = 2;
+  string saldo = 3;
+  string montoPago= 4;
+  string fechaHoraActivacion = 5;
+  string status = 6;
+  string fechaConsulta = 7;
+}
+
+message PaymentsResponse {
+  general.Transaction transaction = 1;
+  Payments operation = 2;
+}
+
+message PaymentsResponseList {
+  int64 total = 1;
+  int64 pages = 2;
+  repeated PaymentsResponse payments = 3;
+}
+
+message DeletePaymentsResponse {
+  int64 total_deleted = 1;
+}

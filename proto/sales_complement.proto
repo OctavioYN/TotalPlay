@@ -1,0 +1,42 @@
+syntax = "proto3";
+
+import "google/protobuf/any.proto";
+import "google/protobuf/wrappers.proto";
+
+package sales_complement;
+
+option java_package = "sales_complement";
+option java_multiple_files = true;
+
+import "common.proto";
+
+message SalesComplement {
+  string numeroCuenta = 1;
+  string canalCliente = 2;
+  string subcanalCliente = 3;
+  string distrito = 4;
+  string distritoPlaza = 5;
+  string sitioCluster = 6;
+  string sitioPlaza = 7;
+  string sitioRegion = 8;
+  string sitioDelegacionMunicipio = 9;
+  int32 numeroSemanaConsulta = 10;
+  int32 numeroMesConsulta = 11;
+  int32 numeroAnioConsulta = 12;
+  string fechaConsulta = 13;
+}
+
+message SalesComplementResponse {
+  general.Transaction transaction = 1;
+  SalesComplement operation = 2;
+}
+
+message SalesComplementResponseList {
+  int64 total = 1;
+  int64 pages = 2;
+  repeated SalesComplementResponse salesComplement = 3;
+}
+
+message DeleteSalesComplementResponse {
+  int64 total_deleted = 1;
+}

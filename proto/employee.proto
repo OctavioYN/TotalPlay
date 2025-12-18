@@ -1,0 +1,44 @@
+syntax = "proto3";
+
+import "google/protobuf/any.proto";
+import "google/protobuf/wrappers.proto";
+
+package  employees;
+
+option java_package = "employees";
+option java_multiple_files = true;
+
+import "common.proto";
+
+message Employees{
+  string numeroEmpleado = 1;
+  string nombreEmpleado = 2;
+  int32 idFuncionSap = 3;
+  string nombrePuesto = 4;
+  bool empleadoActivo = 5;
+  string fechaIngreso = 6;
+  string nombreSubdivision = 7;
+  string tipoConsulta = 8;
+  string fechaModificacion = 9;
+  string nombreOrdenador = 10;
+  int32 idTipoEsquema = 11;
+  string numeroCentroCosto = 12;
+  int32 calificacion = 13;
+  int32 periodoPago = 14;
+  string fechaConsulta = 15;
+}
+
+message EmployeesResponse{
+  general.Transaction transaction = 1;
+  Employees operation = 2;
+}
+
+message EmployeesResponseList{
+  int64 total = 1;
+  int64 pages = 2;
+  repeated EmployeesResponse employees = 3;
+}
+
+message DeleteEmployeesResponse {
+  int64 total_deleted = 1;
+}

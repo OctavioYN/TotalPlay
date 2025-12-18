@@ -1,0 +1,61 @@
+syntax = "proto3";
+
+import "google/protobuf/any.proto";
+import "google/protobuf/wrappers.proto";
+
+package  sales;
+
+option java_package = "sales";
+option java_multiple_files = true;
+
+import "common.proto";
+
+message SalesDate{
+  string contratacion = 1;
+  string activacion = 2;
+  string operacion = 3;
+  string consulta = 4;
+}
+
+message Sales{
+  string idEmpresa =1;
+  string numeroFolio = 2;
+  string numeroCuenta = 3;
+  string numeroVendedor = 4;
+  string idPaquete = 5;
+  string numeroAdicional = 6;
+  string nombrePaquete = 7;
+  string numeroCliente = 8;
+  string nombreCliente = 9;
+  SalesDate fecha = 10;
+  int32 idTipoServicio = 11;
+  int32 idEstatusCliente = 12;
+  int32 idTipoPago = 13;
+  string nombreUsuarioCarga = 14;
+  int32 numeroAnioConsulta = 15;
+  int32 numeroMesConsulta = 16;
+  int32 numeroSemanaConsulta = 17;
+  int32 idComision = 18;
+  int32 idTipoPagoAnterior = 19;
+  int32 idReglaAplicada = 20;
+  int32 idAuxiliar = 21;
+  string tipoPromocion = 22;
+  string codigoEmbajador = 23;
+  string canalVenta = 24;
+  string canalReferido = 25;
+}
+
+message SalesResponse{
+  general.Transaction transaction = 1;
+  Sales operation = 2;
+}
+
+message SalesResponseList{
+  int64 total = 1;
+  int64 pages = 2;
+  repeated SalesResponse sales= 3;
+}
+
+message DeleteSalesResponse {
+  int64 total_deleted = 1;
+}
